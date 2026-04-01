@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cortexlet"
+version = "0.1.0"
+description = "A miniature neural network built on real human brain connectome topology"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "torch>=2.2",
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "networkx>=3.0",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov", "ruff"]
+data = ["nilearn>=0.10"]
+all = ["cortexlet[dev,data]"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cortexlet"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
